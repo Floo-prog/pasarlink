@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "pasarlink",
+        "pasarlink_assistant"
+      ],
+      "front_man": "pasarlink_assistant",
+      "network": "pasarlink",
+      "url": "pasarlink"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PasarLink — compare neighbourhood stalls, plan the cheapest basket</title>
+<meta name="description" content="An open agentic website: compare demo micro-stalls, plan the cheapest basket for your list and budget, or ask the agent network. Other agent sites can call PasarLink too.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <h1>PasarLink</h1>
+  <p class="tagline">Small stalls, one basket. Compare prices across neighbourhood
+  micro-stalls, plan the cheapest way to cover your shopping list, and let the
+  agent network do the arithmetic — in your browser, with your own AI key.</p>
+  <p class="demo-badge">Demo data: fictional stalls and prices. No real order, payment or delivery.</p>
+</header>
+
+<main>
+  <section aria-labelledby="plan-heading" class="card">
+    <h2 id="plan-heading">Cheapest-basket planner (no AI needed)</h2>
+    <p>Staples pack: rice x2, eggs x1, cooking oil x1, tempeh x2, water spinach x1.
+    PasarLink picks the cheapest stall for each item and shows what you save.</p>
+    <label>Budget (Rp) <input id="budget" type="number" min="0" step="1000" value="100000"></label>
+    <button id="plan-button" type="button">Plan cheapest basket</button>
+    <button id="plan-add" type="button" disabled>Add plan to basket</button>
+    <ul id="plan-result"></ul>
+  </section>
+
+  <section aria-labelledby="stalls-heading" class="card">
+    <h2 id="stalls-heading">Stalls</h2>
+    <label>Search items <input id="search" type="search" placeholder="rice, eggs, coffee..."></label>
+    <div id="stalls"></div>
+  </section>
+
+  <section aria-labelledby="basket-heading" class="card">
+    <h2 id="basket-heading">Basket</h2>
+    <ul id="basket-lines"></ul>
+    <p id="basket-total"></p>
+    <label>Name for demo order <input id="order-name" type="text" autocomplete="name" placeholder="Your name"></label>
+    <button id="order-button" type="button">Place demo order</button>
+    <p id="last-order"></p>
+    <p id="page-status" role="status"></p>
+  </section>
+
+  <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask PasarLink</h2>
+    <p>Ask which stall is cheapest, give a shopping list and budget, or ask it to
+    fill your basket and place a demo order. A front agent delegates budgeting to
+    a specialist planner agent; both run in your browser.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider
+    you choose in the settings below. You confirm anything that cannot be undone
+    before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="agents-heading" class="card">
+    <h2 id="agents-heading">For other agents</h2>
+    <p>PasarLink is an open agentic website. Its network is published as data:
+    <a href="pasarlink.network.json">pasarlink.network.json</a> with
+    <a href="agent-manifest.json">agent-manifest.json</a>, and the browser runtime
+    in <code>runtime/</code> runs it. Other agent sites can call the
+    <code>pasarlink</code> network and read the public demo catalog or request a
+    cheapest-basket plan through the bridge; a visitor's basket is never shared.</p>
+  </section>
+</main>
+
+<footer>
+  <p>PasarLink — built for the Cognizant Open Agentic Web Challenge. Static site,
+  no server, no tracking. Demo data only.</p>
+</footer>
+</body>
+</html>
